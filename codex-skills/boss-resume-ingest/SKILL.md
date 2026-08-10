@@ -1,15 +1,22 @@
 ---
 name: boss-resume-ingest
-description: Use when Codex needs to collect candidate resume information from the BOSS Zhipin web frontend, sanitize private data, normalize the candidate into structured JSON, and ingest it into the Interview Workbench through its API or Feishu transition scripts. This skill is a desensitized template for browser-assisted BOSS resume acquisition and must be customized with the user's own compliance rules, field mapping, and access tokens before use.
+description: Use only when platform rules clearly permit it and all required authorizations and lawful bases are in place, to sanitize candidate information, normalize it into structured JSON, and ingest it into the Interview Workbench. This source-available template does not grant permission to access BOSS Zhipin or any other platform.
 ---
 
 # BOSS Resume Ingest
 
-This desensitized skill guides Codex through collecting a candidate resume from the BOSS Zhipin web frontend and importing it into the Interview Workbench.
+This desensitized skill is a technical example for importing candidate material into the Interview Workbench. It may be used with a third-party platform only when that platform clearly permits the access method and all required authorizations and lawful bases are in place.
+
+## Legal and Platform Permission Gate
+
+- This template is independent and is not affiliated with, authorized by, endorsed by, or sponsored by BOSS Zhipin.
+- Authorization from the account holder and the ability to view a page are necessary but may not be sufficient. They do not grant platform permission to automate, copy, transfer, or reuse content.
+- Before touching a third-party platform, check its current terms and obtain any permission they require. If browser control, third-party tools, automation, or data transfer is not clearly permitted, stop and use a platform-provided export/API or candidate-supplied material instead.
+- Read and follow the repository's `LICENSE`, `NOTICE`, and `DISCLAIMER.md`. This skill does not provide legal or compliance approval.
 
 ## Non-Negotiables
 
-- Operate only on accounts, roles, pages, and candidates the user is authorized to access.
+- Operate only where the platform clearly permits the access method and the account holder, candidate, employer, and other relevant parties have provided all authorizations required by law and contract.
 - Do not bypass platform controls, paywalls, rate limits, login checks, anti-bot checks, or access restrictions.
 - Do not scrape in bulk. Process one visible candidate conversation or resume page at a time unless the user provides a compliant export.
 - Do not store raw screenshots, page dumps, cookies, tokens, phone numbers, WeChat IDs, or platform identifiers in the repository.
@@ -22,8 +29,9 @@ Before using this skill, confirm:
 
 1. The workbench is running locally or remotely.
 2. `INGEST_TOKEN` is configured if using `POST /api/candidates`.
-3. The user is logged in to BOSS Zhipin in a browser they authorize Codex to control.
-4. The user has chosen whether to ingest into SQLite directly through the API or into the legacy Feishu bridge script.
+3. The platform's current rules clearly permit the proposed access method, or the platform has provided the required permission.
+4. A lawful basis exists for every planned collection, transfer, storage, AI analysis, recording, and retention step, with notice and consent where required.
+5. The user has chosen whether to ingest into SQLite directly through the API or into the legacy Feishu bridge script.
 
 ## Desensitization Rules
 
@@ -40,7 +48,7 @@ Use these default redactions unless the user's private deployment requires the o
 
 ## Workflow
 
-1. Open the authorized BOSS page in the user's browser.
+1. Open the page only after the Legal and Platform Permission Gate above has been satisfied.
 2. Identify the current candidate and role being processed.
 3. Extract visible resume facts:
    - `bossName`
